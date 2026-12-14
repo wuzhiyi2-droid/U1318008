@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="OBJECTS WITH ATTITUDE. 設計選物型家飾電商：造型花瓶、特色燈具、藝術擺飾、生活用品。">
+<title>OBJECTS WITH ATTITUDE. | 讓空間展現自己的個性</title>
+<style>
+/* 設計變數：色彩集中管理 */
+:root{--bg:#f6efe3;--ink:#1d1b2e;--blue:#2f3cff;--red:#ff5a36;--pink:#ffb3c7;--yellow:#ffd23f;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"Helvetica Neue",Arial,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;line-height:1.6}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+section{padding:70px 20px}.wrap{max-width:1280px;margin:0 auto}
+.topbar{background:var(--blue);color:#fff;text-align:center;font-size:13px;padding:8px;letter-spacing:1px}
+header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:2px solid var(--ink)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 20px;gap:24px}
+.logo{font-weight:900;font-size:19px;letter-spacing:-.5px}.logo i{color:var(--red);font-style:normal}
+.menu{display:flex;gap:36px;font-weight:700;font-size:14px;letter-spacing:1px}
+.menu a{position:relative;padding:4px 0}.menu a::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--red);transition:width .3s}.menu a:hover::after{width:100%}
+.icons{display:flex;gap:6px;align-items:center}
+#q{width:150px;padding:9px 16px;border:2px solid var(--ink);border-radius:99px;background:transparent;font:inherit;font-size:13px;transition:width .3s}#q:focus{width:240px;outline:0;background:#fff}
+.ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px;position:relative;transition:.25s}.ib:hover{background:var(--yellow);transform:rotate(-12deg) scale(1.1)}
+.badge{position:absolute;top:0;right:0;background:var(--red);color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center}
+.pop{animation:pop .4s}@keyframes pop{50%{transform:scale(1.6)}}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:60px 20px}
+.pill{font-weight:700;letter-spacing:3px;font-size:12px;background:var(--yellow);padding:6px 14px;border-radius:99px;display:inline-block;border:2px solid var(--ink)}
+.hero h1{font-size:clamp(48px,7.5vw,108px);line-height:.92;letter-spacing:-3px;font-weight:900;margin:20px 0}
+.hero h1 span{color:var(--blue);display:inline-block;animation:wob 3s ease-in-out infinite}
+.hero h1 em{font-style:normal;background:var(--pink);padding:0 10px;border-radius:14px;display:inline-block;transform:rotate(-2deg)}
+@keyframes wob{50%{transform:rotate(-3deg) translateY(-6px)}}
+.hero p{max-width:480px;line-height:1.9;margin-bottom:28px}
+.stats{display:flex;gap:36px;list-style:none;margin-top:36px}.stats b{display:block;font-size:30px;letter-spacing:-1px}.stats li{font-size:13px}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:15px 30px;border-radius:99px;font-weight:800;letter-spacing:1px;font-size:14px;border:2px solid var(--ink);transition:.25s;box-shadow:4px 4px 0 var(--red);margin-right:10px}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--red)}.btn.alt{background:transparent;color:var(--ink);box-shadow:4px 4px 0 var(--blue)}.btn.alt:hover{box-shadow:7px 7px 0 var(--blue)}
+.stage{aspect-ratio:1;background:var(--blue);border-radius:50% 50% var(--r) var(--r);border:2px solid var(--ink);overflow:hidden}.stage svg{width:100%;height:100%}
+.fl{animation:fl 4s ease-in-out infinite}.fl.b{animation-delay:-1.5s}.fl.c{animation-delay:-3s}@keyframes fl{50%{transform:translateY(-14px)}}
+.mq{background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;padding:14px 0;font-weight:900;font-size:20px;letter-spacing:2px}.mq div{display:inline-block;animation:mq 25s linear infinite}.mq:hover div{animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%)}}
+.sh{display:flex;justify-content:space-between;align-items:end;margin-bottom:34px;gap:16px}.sh h2{font-size:clamp(32px,4.5vw,56px);letter-spacing:-1.5px;line-height:1}.sh p{opacity:.7}
+#sort{padding:10px 16px;border:2px solid var(--ink);border-radius:99px;background:transparent;font:inherit}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cat{border:2px solid var(--ink);border-radius:var(--r);padding:22px;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:space-between;transition:.3s;text-align:left}
+.cat:hover{transform:translateY(-8px) rotate(-1.5deg);box-shadow:6px 8px 0 var(--ink)}.cat b{font-size:22px;line-height:1.2}.cat small{font-weight:700;letter-spacing:2px;font-size:11px}.cat svg{width:70%;align-self:center;transition:.4s}.cat:hover svg{transform:scale(1.15) rotate(8deg)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}.tab{padding:9px 20px;border:2px solid var(--ink);border-radius:99px;font-weight:700;font-size:13px;transition:.2s}.tab:hover{background:var(--yellow)}.tab.on{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}.card{animation:in .5s both}@keyframes in{from{opacity:0;transform:translateY(20px) scale(.96)}}
+.pic{aspect-ratio:1;border-radius:var(--r);border:2px solid var(--ink);position:relative;overflow:hidden;display:grid;place-items:center;transition:.3s;cursor:pointer}.pic svg{width:62%;transition:.4s}
+.card:hover .pic{border-radius:50%}.card:hover .pic svg{transform:scale(1.1) rotate(-6deg)}
+.fav{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;transition:.2s}.fav:hover{transform:scale(1.15)}.fav.on{background:var(--red);color:#fff}
+.tag{position:absolute;top:10px;left:10px;background:var(--ink);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;letter-spacing:1px}
+.info{padding:14px 4px}.info h3{font-size:17px}.info p{margin:2px 0 12px;font-weight:700;color:var(--blue)}.row{display:flex;gap:8px}
+.mini{flex:1;padding:10px 6px;border:2px solid var(--ink);border-radius:99px;font-size:12px;font-weight:800;transition:.2s}.mini:hover{background:var(--ink);color:#fff}.mini.fill{background:var(--red);color:#fff}.mini.fill:hover{background:var(--ink)}
+.none{grid-column:1/-1;text-align:center;padding:60px;opacity:.6}
+.looks{background:var(--ink);color:var(--bg);border-radius:40px;margin:0 20px}
+.lk{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.eyebrow{letter-spacing:3px;font-weight:700}
+.room{aspect-ratio:1.1;border-radius:var(--r);background:var(--pink);position:relative;overflow:hidden;border:2px solid var(--bg)}.room svg{width:100%;height:100%}
+.hot{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--yellow);color:var(--ink);font-weight:900;border:2px solid var(--ink);animation:ping 2s infinite}.hot:hover{transform:scale(1.2)}
+@keyframes ping{100%{box-shadow:0 0 0 16px rgba(255,210,63,0)}}
+.lk h2{font-size:clamp(36px,5vw,60px);letter-spacing:-2px;line-height:1;margin:10px 0 18px}.lk p{margin-bottom:22px;opacity:.85}
+#hotinfo{background:var(--yellow);color:var(--ink);padding:14px 18px;border-radius:16px;font-weight:700;margin-bottom:24px;min-height:52px}.lk .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;list-style:none}
+.steps li{border:2px solid var(--ink);border-radius:var(--r);padding:30px;transition:.3s}.steps li:hover{background:var(--yellow);transform:translateY(-6px)}.steps b{font-size:46px;color:var(--blue);display:block;line-height:1}.steps h3{margin:14px 0 6px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.about h2{font-size:clamp(32px,4.5vw,56px);letter-spacing:-1.5px;line-height:1.05;margin-bottom:18px}.about p{margin-bottom:12px;line-height:1.9}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:16px}.val{border:2px solid var(--ink);border-radius:var(--r);padding:26px;transition:.3s}.val:hover{transform:rotate(2deg) scale(1.04);background:var(--yellow)}.val b{font-size:36px;display:block}
+.makers{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.mk{text-align:center}.mk .av{aspect-ratio:1;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-size:48px;font-weight:900;margin-bottom:12px;transition:.4s}.mk:hover .av{border-radius:30%;transform:rotate(8deg)}.mk small{opacity:.7}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+blockquote{background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:28px;font-size:17px;box-shadow:6px 6px 0 var(--ink);transition:.3s}blockquote:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}cite{display:block;margin-top:14px;font-size:13px;font-style:normal;opacity:.7}
+.jr{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.jr a{border:2px solid var(--ink);border-radius:var(--r);padding:30px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;transition:.3s}.jr a:hover{transform:rotate(-1.5deg) translateY(-6px)}.jr small{font-weight:800;letter-spacing:2px}.jr h3{font-size:24px;line-height:1.25}
+.faq{max-width:860px}details{border-bottom:2px solid var(--ink);padding:18px 4px}summary{cursor:pointer;font-weight:800;font-size:18px;list-style:none;display:flex;justify-content:space-between}summary::after{content:"+";transition:.3s}details[open] summary::after{transform:rotate(45deg)}details p{margin-top:10px;opacity:.8;animation:in .4s}
+footer{background:var(--blue);color:#fff;padding:70px 20px 30px;margin-top:40px}.ft{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:36px}
+.ft h4{letter-spacing:2px;margin-bottom:14px;font-size:13px}.ft li{list-style:none;margin-bottom:8px}.ft a:hover{text-decoration:underline wavy}.big{font-size:clamp(40px,7vw,100px);font-weight:900;letter-spacing:-3px;line-height:.95;margin-bottom:20px}
+.nl{display:flex;gap:8px;max-width:360px;margin-top:14px}.nl input{flex:1;padding:12px 16px;border-radius:99px;border:2px solid #fff;background:transparent;color:#fff;font:inherit;min-width:0}.nl input::placeholder{color:#cfd3ff}.nl button{background:var(--yellow);color:var(--ink);padding:0 18px;border-radius:99px;font-weight:800}.copy{margin-top:46px;font-size:12px;opacity:.8}
+.ov{position:fixed;inset:0;background:rgba(29,27,46,.5);opacity:0;pointer-events:none;transition:.3s;z-index:90}.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--bg);border-left:2px solid var(--ink);z-index:100;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.9,.3,1);display:flex;flex-direction:column;padding:24px}.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:900;margin-bottom:16px}.items{flex:1;overflow:auto}
+.it{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--ink);animation:in .3s}.th{width:56px;height:56px;border-radius:14px;border:2px solid var(--ink);display:grid;place-items:center}.th svg{width:70%}.it .t{flex:1;font-size:14px}.it b{display:block}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);font-weight:900}
+.empty{text-align:center;padding:50px 0;opacity:.6}.ship{font-size:13px;margin:10px 0;font-weight:700;color:var(--blue)}.tot{display:flex;justify-content:space-between;font-weight:900;font-size:20px;margin:10px 0 16px}
+dialog{border:2px solid var(--ink);border-radius:30px;padding:0;margin:auto;width:min(860px,92vw);background:var(--bg);overflow:hidden}dialog::backdrop{background:rgba(29,27,46,.6)}dialog[open]{animation:in .35s}
+.x{position:absolute;top:14px;right:14px;z-index:2;background:#fff;border:2px solid var(--ink)}
+.dt{display:grid;grid-template-columns:1fr 1fr}.dt .pv{display:grid;place-items:center;padding:40px;min-height:380px}.dt .pv svg{width:75%}.dt .tx{padding:44px 36px}.tx h2{font-size:34px;letter-spacing:-1px}.tx .pr{font-size:26px;color:var(--blue);font-weight:900;margin:8px 0 14px}.tx ul{margin:14px 0 24px 18px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 24px;border-radius:99px;font-weight:700;z-index:200;transition:.4s;white-space:nowrap}.toast.on{transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(34px);transition:.8s}.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+.burger{display:none}
+/* RWD：平板 */
+@media(max-width:1000px){
+ .grid,.cats,.makers{grid-template-columns:repeat(2,1fr)}
+ .hero,.lk,.about,.dt,.steps,.revs,.jr{grid-template-columns:1fr}
+ .ft{grid-template-columns:1fr 1fr}.stage{max-width:480px;margin:0 auto;width:100%}
+ .hero{padding-top:30px}.looks{margin:0 12px}.nav{gap:10px}
+ .burger{display:grid}
+ .menu{position:absolute;top:68px;left:0;right:0;background:var(--bg);flex-direction:column;gap:0;border-bottom:2px solid var(--ink);max-height:0;overflow:hidden;transition:max-height .4s}
+ .menu.on{max-height:300px}.menu a{padding:16px 20px;border-top:1px solid rgba(29,27,46,.15)}
+ #q{width:120px}#q:focus{width:160px}
+}
+/* RWD：手機 */
+@media(max-width:600px){
+ section{padding:50px 16px}.hero{padding:24px 16px}.logo{font-size:14px}
+ .stats{gap:18px}.stats b{font-size:22px}.btn{padding:13px 22px;margin-bottom:10px}
+ .grid{gap:12px}.cats{gap:12px}.cat{padding:14px}.cat b{font-size:16px}
+ .mini{font-size:11px;padding:9px 4px}.row{flex-direction:column}
+ .sh{flex-direction:column;align-items:flex-start}.ft{grid-template-columns:1fr}
+ .looks{margin:0;border-radius:28px}.makers{gap:14px}.dt .pv{min-height:240px;padding:24px}.dt .tx{padding:28px 22px}
+ #q{display:none}.topbar{font-size:11px}.icons{gap:0}.ib{width:36px;height:36px}
+ .toast{white-space:normal;width:86%;text-align:center;border-radius:20px}
+}
+</style>
+</head>
+<body>
+<!-- DOM tree：body → header / main(多個 section) / footer / 浮動元件(dialog、drawer) -->
+<div class="topbar">全館滿 NT$2,000 免運 ・ 7 天鑑賞期 ・ 新會員首購 9 折</div>
+
+<!-- ① 頁首：Logo、主選單、功能圖示 -->
+<header>
+ <div class="wrap nav">
+  <a href="#top" class="logo">OBJECTS<i>*</i>WITH ATTITUDE.</a>
+  <nav class="menu" aria-label="主選單">
+   <a href="#top">HOME</a><a href="#shop">SHOP</a><a href="#new">NEW IN</a><a href="#about">ABOUT</a>
+  </nav>
+  <div class="icons">
+   <input id="q" type="search" placeholder="搜尋商品…" aria-label="搜尋商品">
+   <button class="ib" id="favBtn" aria-label="收藏">♡<span class="badge" id="fc">0</span></button>
+   <button class="ib" id="userBtn" aria-label="會員">☺</button>
+   <button class="ib" id="cartBtn" aria-label="購物袋">👜<span class="badge" id="cc">0</span></button>
+   <button class="ib burger" id="burger" aria-label="選單">☰</button>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+ <!-- ② 主視覺 Hero -->
+ <section class="wrap hero">
+  <div>
+   <small class="pill">NEW COLLECTION 2026</small>
+   <h1>LIVE WITH <span>PERSON</span>ALITY<em>.</em></h1>
+   <p>不走制式家具路線。我們挑選有個性、有趣味、有設計感的居家物件，讓租屋處、房間與生活空間，都長出你的樣子。</p>
+   <a class="btn" href="#shop">SHOP NOW →</a> <a class="btn alt" href="#looks">看情境搭配</a>
+   <ul class="stats"><li><b>120+</b>設計選物</li><li><b>18</b>位合作設計師</li><li><b>4.9★</b>顧客評價</li></ul>
+  </div>
+  <div class="stage" id="stage"></div>
+ </section>
+ <div class="mq"><div id="mq"></div></div>
+
+ <!-- ③ 商品分類 -->
+ <section class="wrap rv"><div class="sh"><h2>SHOP BY<br>VIBE.</h2><p>挑一個你今天的心情</p></div><div class="cats" id="catgrid"></div></section>
+
+ <!-- ④ 精選商品（含搜尋、篩選、排序） -->
+ <section class="wrap" id="shop">
+  <div class="sh rv"><h2 id="new">FEATURED<br>OBJECTS.</h2>
+   <select id="sort" aria-label="排序"><option value="0">預設排序</option><option value="1">價格：低到高</option><option value="2">價格：高到低</option></select></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+ </section>
+
+ <!-- ⑤ 情境搭配 -->
+ <section class="looks" id="looks"><div class="wrap lk">
+  <div class="room rv" id="room"></div>
+  <div class="rv"><small class="eyebrow">SHOP THE LOOK</small><h2>給房間一點<br>壞心眼。</h2>
+   <p>點擊畫面上的黃色圓點，看看這個角落是怎麼搭出來的。</p>
+   <div id="hotinfo">👆 點一下圓點試試看</div><a class="btn" href="#shop">EXPLORE COLLECTION →</a></div>
+ </div></section>
+
+ <!-- ⑥ 使用情境 / 購物流程 -->
+ <section class="wrap rv"><div class="sh"><h2>HOW IT<br>WORKS.</h2><p>三步驟，換個樣子的家</p></div>
+  <ol class="steps">
+   <li><b>01</b><h3>找到你的風格</h3><p>用分類與篩選，快速找到符合房間氣質的物件。</p></li>
+   <li><b>02</b><h3>搭配成一個角落</h3><p>參考情境搭配，花瓶、燈具與擺飾一次湊齊。</p></li>
+   <li><b>03</b><h3>安心收到家</h3><p>專業防撞包裝，7 天鑑賞期，不喜歡就退。</p></li>
+  </ol></section>
+
+ <!-- ⑦ 品牌故事 -->
+ <section class="wrap about" id="about"><div class="rv">
+  <h2>HOME IS<br>NOT BORING.</h2>
+  <p>OBJECTS WITH ATTITUDE. 是一間設計選物店。我們相信家不需要一模一樣，一只歪歪的花瓶、一盞會笑的燈，都能讓空間說出你的個性。</p>
+  <p>每件商品都由我們親自挑選，與獨立設計師與工作室合作，兼具趣味與實用。</p></div>
+  <div class="vals rv"><div class="val"><b>01</b>有個性</div><div class="val"><b>02</b>有趣味</div><div class="val"><b>03</b>有設計感</div><div class="val"><b>04</b>好實用</div></div>
+ </section>
+
+ <!-- ⑧ 設計師 -->
+ <section class="wrap rv"><div class="sh"><h2>MEET THE<br>MAKERS.</h2><p>每件物件背後的人</p></div>
+  <div class="makers" id="makers"></div></section>
+
+ <!-- ⑨ 顧客評價 -->
+ <section class="wrap rv"><div class="sh"><h2>THEY<br>LOVE IT.</h2><p>來自房間裡的真實回饋</p></div>
+  <div class="revs">
+   <blockquote>「租屋處瞬間不無聊了，朋友來都問燈在哪買的。」<cite>— 小宇・台北</cite></blockquote>
+   <blockquote>「花瓶比想像中更可愛，包裝也很紮實。」<cite>— Mia・新竹</cite></blockquote>
+   <blockquote>「送禮超有面子，收到的人直接擺在桌上。」<cite>— 阿哲・台中</cite></blockquote>
+  </div></section>
+
+ <!-- ⑩ 專欄 -->
+ <section class="wrap rv"><div class="sh"><h2>THE<br>JOURNAL.</h2><p>佈置靈感與設計筆記</p></div>
+  <div class="jr">
+   <a href="#" data-t="專欄文章（示意）" style="background:#ffb3c7"><small>STYLING</small><h3>小房間怎麼擺，才不會亂？</h3></a>
+   <a href="#" data-t="專欄文章（示意）" style="background:#c9ccff"><small>DESIGN</small><h3>為什麼我們愛醜得可愛的東西</h3></a>
+   <a href="#" data-t="專欄文章（示意）" style="background:#bfe8d2"><small>GUIDE</small><h3>三個顏色，搭出有個性的桌面</h3></a>
+  </div></section>
+
+ <!-- ⑪ 常見問題（details 原生展開） -->
+ <section class="wrap faq rv"><div class="sh"><h2>FAQ.</h2></div>
+  <details><summary>運費怎麼算？</summary><p>全館滿 NT$2,000 免運，未滿酌收 NT$80。</p></details>
+  <details><summary>商品可以退換貨嗎？</summary><p>收到商品後 7 天內，未使用且包裝完整可申請退換。</p></details>
+  <details><summary>商品多久會寄出？</summary><p>現貨商品 1–3 個工作天內出貨，預購商品依頁面標示。</p></details>
+  <details><summary>易碎品怎麼包裝？</summary><p>花瓶、燈具等皆使用蜂巢紙與防撞角雙重包裝。</p></details>
+ </section>
+</main>
+
+<!-- ⑫ 頁尾 -->
+<footer><div class="wrap">
+ <div class="ft">
+  <div><div class="big">STAY<br>WEIRD.</div><p>訂閱新品與限量快閃通知</p>
+   <form class="nl" id="nl"><input type="email" required placeholder="your@email.com" aria-label="電子郵件"><button>JOIN</button></form></div>
+  <div><h4>SHOP</h4><ul><li><a href="#shop" data-f="vase">造型花瓶</a></li><li><a href="#shop" data-f="lamp">特色燈具</a></li><li><a href="#shop" data-f="art">藝術擺飾</a></li><li><a href="#shop" data-f="life">生活用品</a></li></ul></div>
+  <div><h4>HELP</h4><ul><li><a href="#">配送與退換</a></li><li><a href="#">付款方式</a></li><li><a href="#">聯絡我們</a></li></ul></div>
+  <div><h4>CONTACT</h4><ul><li>hello@objectsattitude.tw</li><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li></ul></div>
+ </div>
+ <p class="copy">© 2026 OBJECTS WITH ATTITUDE. 學號 U1318008 吳芷儀・多媒體設計作業</p>
+</div></footer>
+
+<!-- 浮動元件 -->
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="購物袋">
+ <div class="dh">YOUR BAG <button class="ib" id="closeCart" aria-label="關閉">✕</button></div>
+ <div class="items" id="items"></div>
+ <p class="ship" id="ship"></p>
+ <div class="tot"><span>TOTAL</span><span id="total">NT$0</span></div>
+ <button class="btn" id="checkout">CHECKOUT →</button>
+</aside>
+<dialog id="dlg"><button class="ib x" id="dx" aria-label="關閉">✕</button><div id="dbody"></div></dialog>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+/* ===== 資料 ===== */
+const P=[
+ {id:1,n:'軟糖花瓶',p:1280,c:'vase',bg:'#ffb3c7',k:'#2f3cff',tag:'NEW',d:'Q 彈圓潤的軟糖造型，單枝乾燥花也很好看。',m:'陶瓷',s:'H 24cm'},
+ {id:2,n:'笑臉立燈',p:2480,c:'lamp',bg:'#ffd23f',k:'#ff5a36',tag:'BEST',d:'燈罩上有一張小小笑臉，開燈後整個角落都變開朗。',m:'金屬＋布罩',s:'H 120cm'},
+ {id:3,n:'疊疊擺飾',p:880,c:'art',bg:'#c9ccff',k:'#1d1b2e',d:'三個幾何形狀疊成不倒翁般的小雕塑。',m:'樹脂',s:'H 18cm'},
+ {id:4,n:'歪歪抱枕',p:760,c:'life',bg:'#bfe8d2',k:'#1f8a5b',tag:'NEW',d:'不規則花朵造型，沙發瞬間有表情。',m:'棉絨',s:'40×40cm'},
+ {id:5,n:'氣泡花瓶',p:1480,c:'vase',bg:'#ff5a36',k:'#ffd23f',d:'表面有凸起氣泡紋理的亮面花瓶。',m:'玻璃',s:'H 28cm'},
+ {id:6,n:'月亮桌燈',p:1980,c:'lamp',bg:'#2f3cff',k:'#ffd23f',d:'夜晚的書桌上，有一輪不會落下的月亮。',m:'玻璃＋木',s:'H 35cm'},
+ {id:7,n:'小怪獸書擋',p:690,c:'art',bg:'#ffd23f',k:'#2f3cff',tag:'BEST',d:'一對憨憨的小怪獸，守著你的書。',m:'鑄鐵',s:'H 15cm'},
+ {id:8,n:'花朵托盤',p:560,c:'life',bg:'#ffb3c7',k:'#ff5a36',d:'放鑰匙、首飾與零錢的花瓣托盤。',m:'陶瓷',s:'Ø 16cm'},
+ {id:9,n:'波浪花瓶',p:1680,c:'vase',bg:'#bfe8d2',k:'#ff5a36',tag:'NEW',d:'扭來扭去的波浪線條，每個角度都不一樣。',m:'陶瓷',s:'H 32cm'},
+ {id:10,n:'糖果吊燈',p:2980,c:'lamp',bg:'#c9ccff',k:'#ff5a36',d:'像一顆發光的大糖果，掛在餐桌上方。',m:'樹脂',s:'Ø 40cm'},
+ {id:11,n:'圓圓小雕塑',p:1180,c:'art',bg:'#ffb3c7',k:'#1f8a5b',d:'極簡圓與方的對話，桌面的視覺焦點。',m:'石膏',s:'H 22cm'},
+ {id:12,n:'笑臉馬克杯',p:420,c:'life',bg:'#ffd23f',k:'#2f3cff',d:'每天早上跟你說早安的杯子。',m:'陶瓷',s:'350ml'}
+];
+const CATS=[['all','ALL'],['vase','造型花瓶'],['lamp','特色燈具'],['art','藝術擺飾'],['life','生活用品']];
+const MK=[['Studio Mochi','陶瓷設計','#ffb3c7','M'],['Hana Lin','燈具設計','#ffd23f','H'],['Blob Lab','造型雕塑','#c9ccff','B'],['Oh! Textile','織品設計','#bfe8d2','O']];
+const state={cur:'all',q:'',sort:0,favs:new Set(),bag:{}};
+/* ===== SVG 造型 ===== */
+function shape(t,k,bg){const s='stroke="#1d1b2e" stroke-width="3"';
+ const m={vase:`<path d="M50 20h40v20c40 20 40 100-20 100S10 60 50 40z" fill="${k}" ${s}/><ellipse cx="70" cy="20" rx="20" ry="6" fill="#fff" ${s}/>`,
+ lamp:`<path d="M30 70L45 20h50l15 50z" fill="${k}" ${s}/><rect x="66" y="70" width="8" height="60" fill="#1d1b2e"/><ellipse cx="70" cy="135" rx="28" ry="8" fill="#1d1b2e"/><circle cx="58" cy="45" r="3" fill="#1d1b2e"/><circle cx="82" cy="45" r="3" fill="#1d1b2e"/><path d="M58 56q12 10 24 0" fill="none" ${s}/>`,
+ art:`<circle cx="70" cy="105" r="35" fill="${k}" ${s}/><rect x="42" y="50" width="56" height="30" rx="10" fill="#fff" ${s}/><circle cx="70" cy="30" r="18" fill="${bg}" ${s}/>`,
+ life:`<path d="M70 20c20-20 55 10 35 35 25 15 10 55-20 45-10 30-50 20-45-10-30-10-20-50 5-50-5-20 15-30 25-20z" fill="${k}" ${s}/><circle cx="70" cy="70" r="14" fill="#fff" ${s}/>`};
+ return `<svg viewBox="0 0 140 150">${m[t]}</svg>`}
+/* ===== 初始靜態區塊 ===== */
+$('#stage').innerHTML=`<svg viewBox="0 0 400 400"><g class="fl"><g transform="translate(40 120) scale(1.6)">${shape('vase','#ffb3c7')}</g></g><g class="fl b"><g transform="translate(230 40) scale(1.4)">${shape('lamp','#ffd23f')}</g></g><g class="fl c"><g transform="translate(200 200) scale(1.3)">${shape('art','#ff5a36','#ffb3c7')}</g></g></svg>`;
+$('#mq').innerHTML='★ LIVE WITH PERSONALITY &nbsp; ✿ 造型花瓶 &nbsp; ★ 特色燈具 &nbsp; ✿ 藝術擺飾 &nbsp; '.repeat(8);
+$('#catgrid').innerHTML=CATS.slice(1).map(([k,n],i)=>{const p=P.find(x=>x.c===k);return `<button class="cat" data-f="${k}" style="background:${p.bg}"><small>0${i+1}</small>${shape(k,p.k,p.bg)}<b>${n}<br>→</b></button>`}).join('');
+$('#makers').innerHTML=MK.map(([n,r,c,l])=>`<div class="mk"><div class="av" style="background:${c}">${l}</div><b>${n}</b><br><small>${r}</small></div>`).join('');
+$('#room').innerHTML=`<svg viewBox="0 0 440 400" preserveAspectRatio="xMidYMid slice"><rect y="290" width="440" height="110" fill="#2f3cff"/><rect x="40" y="60" width="130" height="150" rx="65" fill="#ffd23f" stroke="#1d1b2e" stroke-width="3"/><rect x="250" y="250" width="160" height="60" rx="14" fill="#fff" stroke="#1d1b2e" stroke-width="3"/><g transform="translate(270 100) scale(1.1)">${shape('lamp','#ff5a36')}</g><g transform="translate(280 130) scale(.8)">${shape('vase','#1f8a5b')}</g><g transform="translate(60 210)">${shape('art','#2f3cff','#ffb3c7')}</g></svg>`;
+[[66,42,2],[72,78,1],[22,64,3]].forEach(([x,y,id])=>{const p=P.find(a=>a.id===id),b=document.createElement('button');b.className='hot';b.textContent='+';b.style.cssText=`left:${x}%;top:${y}%`;b.setAttribute('aria-label',p.n);
+ b.onclick=()=>{$('#hotinfo').innerHTML=`${p.n}・NT$${p.p.toLocaleString()} <button class="mini fill" style="margin-left:8px;padding:6px 16px;flex:none" data-add="${id}">ADD</button>`};$('#room').appendChild(b)});
+/* ===== 商品渲染（篩選＋搜尋＋排序） ===== */
+function render(){
+ $('#tabs').innerHTML=CATS.map(([k,n])=>`<button class="tab ${k===state.cur?'on':''}" data-f="${k}">${n}</button>`).join('');
+ let l=P.filter(p=>(state.cur==='all'||p.c===state.cur)&&p.n.includes(state.q));
+ if(state.sort==1)l.sort((a,b)=>a.p-b.p);if(state.sort==2)l.sort((a,b)=>b.p-a.p);
+ $('#grid').innerHTML=l.length?l.map((p,i)=>`<article class="card" style="animation-delay:${i*.05}s"><div class="pic" data-v="${p.id}" style="background:${p.bg}">${p.tag?`<span class="tag">${p.tag}</span>`:''}<button class="fav ${state.favs.has(p.id)?'on':''}" data-fav="${p.id}" aria-label="收藏">${state.favs.has(p.id)?'♥':'♡'}</button>${shape(p.c,p.k,p.bg)}</div><div class="info"><h3>${p.n}</h3><p>NT$${p.p.toLocaleString()}</p><div class="row"><button class="mini" data-v="${p.id}">VIEW PRODUCT</button><button class="mini fill" data-add="${p.id}">ADD TO CART</button></div></div></article>`).join(''):'<div class="none">找不到相關商品 🫥</div>';
+}
+function upd(){
+ const ids=Object.keys(state.bag).filter(i=>state.bag[i]>0),sum=ids.reduce((a,i)=>a+state.bag[i]*P.find(x=>x.id==i).p,0);
+ $('#cc').textContent=ids.reduce((a,i)=>a+state.bag[i],0);$('#fc').textContent=state.favs.size;
+ $('#items').innerHTML=ids.length?ids.map(i=>{const p=P.find(x=>x.id==i);return `<div class="it"><div class="th" style="background:${p.bg}">${shape(p.c,p.k,p.bg)}</div><div class="t"><b>${p.n}</b>NT$${p.p.toLocaleString()}</div><div class="qty"><button data-q="${i}:-1">−</button>${state.bag[i]}<button data-q="${i}:1">+</button></div></div>`}).join(''):'<div class="empty">購物袋還是空的 🫥<br>去挑一個有個性的吧</div>';
+ $('#ship').textContent=sum===0?'':sum>=2000?'🎉 已達免運門檻':`再買 NT$${(2000-sum).toLocaleString()} 即可免運`;
+ $('#total').textContent='NT$'+sum.toLocaleString();
+}
+/* ===== 互動函式 ===== */
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2000)};
+const bump=s=>{const e=$(s);e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')};
+const cart=o=>{$('#drawer').classList.toggle('on',o);$('#ov').classList.toggle('on',o)};
+function detail(id){const p=P.find(x=>x.id==id);
+ $('#dbody').innerHTML=`<div class="dt"><div class="pv" style="background:${p.bg}">${shape(p.c,p.k,p.bg)}</div><div class="tx"><small>${CATS.find(c=>c[0]===p.c)[1]}</small><h2>${p.n}</h2><div class="pr">NT$${p.p.toLocaleString()}</div><p>${p.d}</p><ul><li>材質：${p.m}</li><li>尺寸：${p.s}</li><li>7 天鑑賞期・防撞包裝</li></ul><button class="btn" data-add="${p.id}" data-close="1">ADD TO CART</button></div></div>`;$('#dlg').showModal()}
+/* ===== 事件委派：整頁只用少數監聽器 ===== */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-f],[data-add],[data-fav],[data-v],[data-q],[data-t]');
+ if(t){const d=t.dataset;
+  if(d.f){state.cur=d.f;render();if(t.closest('.cat'))location.hash='#shop'}
+  else if(d.add){state.bag[d.add]=(state.bag[d.add]||0)+1;upd();bump('#cc');toast('已加入購物袋 👜');if(d.close)$('#dlg').close()}
+  else if(d.fav){const id=+d.fav;state.favs.has(id)?state.favs.delete(id):state.favs.add(id);upd();bump('#fc');render();e.stopPropagation()}
+  else if(d.v)detail(d.v);
+  else if(d.q){const[i,n]=d.q.split(':');state.bag[i]+=+n;upd()}
+  else if(d.t){e.preventDefault();toast(d.t)}
+ }
+ if(e.target.closest('#cartBtn'))cart(true);
+ if(e.target.closest('#closeCart')||e.target.id==='ov')cart(false);
+ if(e.target.closest('#dx')||e.target.id==='dlg')$('#dlg').close();
+ if(e.target.closest('#favBtn'))toast(`♥ 已收藏 ${state.favs.size} 件商品`);
+ if(e.target.closest('#userBtn'))toast('👤 會員登入（示意）');
+ if(e.target.closest('#checkout'))toast('🛒 結帳功能（示意）');
+});
+$('#q').addEventListener('input',e=>{state.q=e.target.value.trim();render();if(state.q)location.hash='#shop'});
+$('#sort').addEventListener('change',e=>{state.sort=e.target.value;render()});
+$('#nl').addEventListener('submit',e=>{e.preventDefault();toast('🎉 訂閱成功！');e.target.reset()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cart(false)});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+render();upd();
+
+/* 漢堡選單 */
+$('#burger').addEventListener('click',()=>$('.menu').classList.toggle('on'));
+document.querySelector('.menu').addEventListener('click',e=>{if(e.target.tagName==='A')e.currentTarget.classList.remove('on')});
+</script>
+</body>
+</html>
